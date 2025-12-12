@@ -29,13 +29,6 @@ class MainActivity : ComponentActivity() {
         myLifecycleOwner = this
         myLifecycleOwner.lifecycle.addObserver(MyObserver());
 
-        // LifecycleScope example - automatically cancelled when lifecycle is destroyed
-        lifecycleScope.launch {
-            Log.d("LifecycleDemo", "LifecycleScope: Starting coroutine")
-            delay(2000) // Simulate some async work
-            Log.d("LifecycleDemo", "LifecycleScope: Coroutine completed")
-        }
-
         enableEdgeToEdge()
         setContent {
             LifeCycleTheme {
@@ -59,6 +52,24 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         Log.d("LifecycleDemo", "MainActivity onResume")
+
+
+        //        1. LifecycleScope (Activity/Fragment)
+        //        Runs coroutines tied to the UI lifecycle.
+        //        dies when activity dies
+        //        good for UI-level work
+        //        cancels automatically
+
+        lifecycleScope.launch {
+            Log.d("Demo","This runs when on resume called and launch coroutine from onResume() method")
+
+            // This coroutine will automatically cancel when the activity is destroyed
+            Log.d("MainActivity", "Coroutine launched")
+            // Adding a delay to demonstrate the coroutine behavior
+            delay(2000)
+            // This line will be executed after the delay
+            Log.d("MainActivity", "Coroutine finished")
+        }
     }
 
     override fun onPause() {
